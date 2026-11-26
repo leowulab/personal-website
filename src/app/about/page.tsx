@@ -3,6 +3,7 @@ import {
   additional,
   education,
   experience,
+  sideProjects,
   intro,
   skillGroups,
 } from "@/data/cv";
@@ -50,6 +51,7 @@ export default function AboutPage() {
       </section>
 
       {/* Experience */}
+{/* Experience */}
 <section>
   <SectionTitle>Experience</SectionTitle>
   <Timeline>
@@ -80,7 +82,11 @@ export default function AboutPage() {
         ))}
 
         {item.highlights && item.highlights.length > 0 && (
-          <ul className="mt-6 list-disc space-y-2 pl-5 text-muted">
+          <ul
+            className={`list-disc space-y-2 pl-5 text-muted ${
+              item.projects.length > 0 ? "mt-6" : "mt-4"
+            }`}
+          >
             {item.highlights.map((highlight) => (
               <li key={highlight}>{highlight}</li>
             ))}
@@ -89,6 +95,27 @@ export default function AboutPage() {
       </li>
     ))}
   </Timeline>
+</section>
+
+{/* Side Projects */}
+<section>
+  <SectionTitle>Side Projects</SectionTitle>
+  <div className="space-y-10">
+    {sideProjects.map((project) => (
+      <div key={project.name}>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+          <h3 className="text-lg font-semibold">{project.name}</h3>
+          <span className="text-sm text-muted">{project.period}</span>
+        </div>
+        <p className="text-muted">{project.role}</p>
+        <ul className="mt-4 list-disc space-y-2 pl-5 text-muted">
+          {project.highlights.map((highlight) => (
+            <li key={highlight}>{highlight}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
 </section>
 
       {/* Education */}

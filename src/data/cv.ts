@@ -69,7 +69,8 @@ export const experience: Experience[] = [
         period: "2019 – 2021",
         role: "Front-end Engineer",
         highlights: [
-          "Built usage-statistics UI and alert notifications, and connected backend APIs with a teammate.",
+          "Worked directly with the client, a smart plug hardware manufacturer, and an in-house backend engineer to bring the plug's data into the mobile app.",
+          "Built the app front end: plug on/off control, scheduling, real-time power usage, usage statistics, and alert notifications.",
           "Implemented a voice interface with keyword-triggered commands and text-to-speech replies.",
         ],
       },
@@ -79,21 +80,27 @@ export const experience: Experience[] = [
     ],
   },
   {
-  role: "Solo Developer",
-  company: "Independent project",
-  period: "[2020 – 2021]",
-  projects: [
-    {
-      name: "Fitness & Nutrition Tracking App",
-      period: "[2020 – 2021]",
-      role: "Founder & Sole Developer",
-      highlights: [
-        "Built the app end to end: designed the MySQL database for user accounts and daily food logs, wrote the PHP API, and developed the Unity (C#) mobile front end.",
-        "Published on Google Play and the App Store; reached about 3,000 registered users with no promotion.",
-      ],
-    },
-  ],
-},
+    role: "Multimedia & Video Designer",
+    company: "OurCityLove Social Enterprise",
+    period: "May 2017 - Jan 2019",
+    projects: [],
+    highlights: [
+      "Directed, shot, and edited travel and event videos.",
+      "Produced VR videos serving as guides for venues and parking facilities.",
+    ],
+  },
+];
+
+export const sideProjects: Project[] = [
+  {
+    name: "Fitness & Nutrition Tracking App",
+    period: "[2020 – 2021]",
+    role: "Founder & Sole Developer",
+    highlights: [
+      "Built in my spare time while working full-time: designed the MySQL database for user accounts and daily food logs, wrote the PHP API, and developed the Unity (C#) mobile front end.",
+      "Published on Google Play and the App Store; reached about 3,000 registered users with no promotion.",
+    ],
+  },
 ];
 
 export const education: Education[] = [
@@ -138,7 +145,7 @@ export const education: Education[] = [
 export const skillGroups: SkillGroup[] = [
   {
     title: "Languages",
-    items: ["C#", "Python"],
+    items: ["C#", "Python", "PHP"],
   },
   {
     title: "Mobile & Real-time 3D",
@@ -146,7 +153,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "AI & Computer Vision",
-    items: ["OpenCV", "YOLOv8", "Pose Estimation"],
+    items: ["Deep Learning (CNNs, PyTorch)", "OpenCV", "YOLOv8", "Pose Estimation"],
   },
   {
     title: "IoT & Edge",
@@ -158,11 +165,11 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Currently building with",
-    items: ["LLM Tool Calling", "WebSocket"],
+    items: ["LLM Tool Calling", "Local LLMs (Ollama)", "WebSocket"],
   },
   {
   title: "Backend & Data",
-  items: ["PHP", "MySQL", "API development"],
+  items: ["MySQL", "API development"],
   },
 ];
 

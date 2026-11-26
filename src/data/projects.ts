@@ -1,74 +1,247 @@
-export type ProjectStatus = "In progress" | "Completed";
+export type ProjectStatus = "In Progress" | "Completed" | "Planned";
+
+export type ModelRole = "baseline" | "reference" | "model" | "upcoming";
+
+export type ModelResult = {
+  model: string;
+  role: ModelRole;
+  /** Runs won, out of `runs`. Win rate and its interval are computed from these. */
+  wins?: number;
+  runs?: number;
+  /** Shortest-path steps / steps used, averaged over won runs (0-1) */
+  efficiency?: number;
+  /** Average wall bumps per run */
+  wallBumps?: number;
+  /** Average invalid tool calls per run */
+  invalidCalls?: number;
+  /** Average input tokens per run */
+  inputTokens?: number;
+};
+
+export type Results = {
+  caption: string;
+  rows: ModelResult[];
+};
+
+export type LevelResults = {
+  caption: string;
+  levels: { id: string; optimal: number; budget: number }[];
+  rows: { model: string; cells: Record<string, { wins: number; runs: number }> }[];
+};
 
 export type Project = {
   slug: string;
   title: string;
+  // Demo video (optional)
+  demoVideo?: {
+    src: string;
+    title?: string;
+    description?: string;
+    poster?: string;
+  };
+  /** One-line hook shown under the page title (optional) */
+  tagline?: string;
   summary: string;
   status: ProjectStatus;
   tags: string[];
+  /** Small key numbers shown on the list card (optional) */
+  highlights?: { label: string; value: string }[];
   problem: string;
   approach: string[];
+  /** Experiment conditions, shown collapsed on the detail page (optional) */
+  setup?: string[];
+  results?: Results;
+  levelResults?: LevelResults;
+  findings?: string[];
   challenges: { title: string; detail: string }[];
+  next?: string[];
+  /** Override the default section headings on the detail page (optional) */
+  headings?: {
+    problem?: string;
+    approach?: string;
+    challenges?: string;
+    next?: string;
+  };
   note?: string;
   links: { label: string; href: string }[];
 };
 
 export const projects: Project[] = [
+  
   {
-    slug: "hr-policy-agent",
-    title: "HR Policy Agent",
+    slug: "researchmate-ai",
+    title: "ResearchMate AI",
     summary:
-      "A tool-using agent that answers company policy questions with cited sources, checks leave balances, and drafts emails for human approval.",
-    status: "In progress",
-    tags: ["RAG", "MCP", "Tool Calling", "Next.js"],
+      "An Agentic RAG system for academic research that retrieves relevant evidence, decomposes complex questions, compares research papers, and generates persistent knowledge notes with cited sources.",
+    status: "Planned",
+    tags: [
+      "Agentic RAG",
+      "LangGraph",
+      "Hybrid Search",
+      "Reranking",
+      "Knowledge Management",
+    ],
     problem:
-      "Employees spend time searching policy documents and asking HR the same questions. The goal is an assistant that gives grounded answers and can also take simple actions, without making things up or acting without consent.",
+      "Researchers often spend significant time searching through academic papers, comparing methodologies, and revisiting previously collected information. Traditional RAG systems typically rely on a fixed retrieval pipeline and may struggle with complex multi-document questions. The goal is to build an intelligent research assistant that can plan retrieval strategies, evaluate evidence, and reuse previously generated knowledge while providing reliable, source-grounded answers.",
     approach: [
-      "Ingest synthetic policy documents into a vector store for retrieval",
-      "Expose leave balance lookup and email drafting as MCP tools",
-      "Require explicit human confirmation before any email is sent",
-      "Show the cited policy passages next to every answer",
+      "Build a document ingestion pipeline for academic papers, including text extraction, chunking, metadata processing, and embedding generation",
+      "Implement hybrid retrieval using semantic search and keyword search, followed by reranking to improve evidence relevance",
+      "Use LangGraph to orchestrate an agentic workflow with query analysis, query decomposition, tool selection, and conditional routing",
+      "Implement evidence evaluation and query rewriting to improve retrieval quality when the initial results are insufficient",
+      "Generate structured research paper comparisons covering methodologies, datasets, models, and evaluation metrics",
+      "Create persistent knowledge notes that can be retrieved and updated in future research sessions",
+      "Evaluate the system against a traditional RAG baseline using retrieval and answer quality metrics",
     ],
     challenges: [
       {
-        title: "Reducing hallucinated answers",
+        title: "Designing an effective agentic workflow",
         detail:
-          "Answers must be traceable to a source passage, and the agent should decline when no relevant policy is found.",
+          "Determine when a question requires simple retrieval, multi-step reasoning, query decomposition, or additional retrieval attempts, while avoiding unnecessary agent iterations.",
       },
       {
-        title: "Making actions safe",
+        title: "Improving retrieval quality",
         detail:
-          "Actions with side effects go through a confirm step so the user stays in control.",
+          "Combine semantic and keyword search with reranking to retrieve relevant evidence from academic papers, especially when queries contain technical terminology or complex research concepts.",
       },
       {
-        title: "Measuring quality",
+        title: "Grounding answers in research evidence",
         detail:
-          "A fixed set of test questions to track retrieval accuracy as the system changes.",
+          "Ensure generated answers are supported by retrieved passages, provide traceable citations, and avoid unsupported claims when the available evidence is insufficient.",
+      },
+      {
+        title: "Building reusable knowledge memory",
+        detail:
+          "Generate and maintain structured research notes that preserve useful findings and reduce the need to repeatedly retrieve and process the same information.",
+      },
+      {
+        title: "Evaluating the benefits of Agentic RAG",
+        detail:
+          "Compare the agentic workflow with a traditional RAG baseline using retrieval accuracy, answer faithfulness, latency, and token consumption to determine whether additional reasoning steps provide measurable improvements.",
       },
     ],
-    note: "All documents and employee data in this project are synthetic.",
+    note:
+      "The system is designed to support user-provided documents and open-access research papers. Copyright-restricted academic papers and private datasets will not be included in the public repository.",
     links: [],
   },
+
   {
     slug: "unity-game-agent",
-    title: "Unity Game-Playing Agent",
+    title: "Unity Maze Agent",
+    tagline: "Which LLM can solve a maze it can only see two cells into?",
+    headings: {
+      problem: "The question",
+      approach: "How the agent plays",
+      challenges: "What I learned",
+      next: "Next models",
+    },
     summary:
-      "An LLM agent that plays a small Unity game at runtime through MCP tools, evaluated on win rate, steps, and cost.",
-    status: "In progress",
-    tags: ["Unity", "C#", "MCP", "Agents"],
+      "An LLM agent that plays a Unity grid maze over WebSocket, reading the map as JSON under fog of war. Models are compared on win rate, efficiency, invalid actions, and token usage.",
+    status: "Completed",
+    tags: ["Unity", "C#", "WebSocket", "Skills", "LLM Agents"],
+    // Update these by hand when new results come in.
+    highlights: [
+      { label: "Haiku wins", value: "25/30" },
+      { label: "Random wins", value: "0/180" },
+    ],
     problem:
-      "How can an LLM reliably perceive and act inside a live game? Most existing Unity MCP tooling targets the editor; this project focuses on an agent that plays the game at runtime and can be measured.",
+      "Can a general-purpose LLM navigate a maze when it only sees the two cells around it? Each turn the agent receives the local map as JSON and chooses a move. I run different models on the same levels and measure how often they reach the exit, how efficiently, and at what cost.",
     approach: [
-      "Build a small, single-scene game with a clear win condition",
-      "Provide observation tools (game state) and action tools (move, use item) through an MCP server",
+      "A single-scene Unity grid game: collect coins and reach the exit",
+      "Unity sends the map as a JSON grid to the agent over WebSocket each turn",
+      "Fog-of-war mode limits what the model sees to two cells around the player",
+      "Skills tell the model how to read the map and pick the next move",
       "Validate every action before it reaches the game",
-      "Log each run to compare prompts and models",
+      "Log each run to compare models",
+    ],
+    demoVideo: {
+    src: "/videos/unity-agent-demo.mp4",
+    title: "Unity Maze Agent Demo",
+    description:
+      "Watch the LLM agent navigate the Unity maze through tool calling.",
+    poster: "/images/unity-maze-agent-thumbnail.png",
+    },
+    // TODO: describe what the hint contains.
+    setup: [
+      "Six levels; every model plays the same levels with the same prompt and Skills",
+      "Claude Haiku: 5 runs per level (30 total). Random: 30 runs per level (180 total), since it is cheap to run",
+      "Fog of war: two-cell visibility",
+      "Step budget: 1.5 times the shortest path, rounded up",
+      "Hint: on",
+    ],
+    results: {
+      caption:
+        "Wins out of runs, with a 95% Wilson confidence interval. Efficiency is shortest-path steps divided by steps used, on won runs only. Random is the lower bound; Haiku is the reference the other models will be compared against.",
+      rows: [
+        {
+          model: "Random",
+          role: "baseline",
+          wins: 0,
+          runs: 180,
+          wallBumps: 15.5,
+          invalidCalls: 0,
+        },
+        {
+          model: "Claude Haiku",
+          role: "reference",
+          wins: 25,
+          runs: 30,
+          efficiency: 0.81,
+          wallBumps: 0.03,
+          invalidCalls: 0,
+          inputTokens: 120434,
+        },
+        { model: "Claude Sonnet", role: "upcoming" },
+        { model: "ChatGPT", role: "upcoming" },
+        { model: "Gemini", role: "upcoming" },
+        { model: "DeepSeek", role: "upcoming" },
+      ],
+    },
+    levelResults: {
+      caption:
+        "Wins out of runs on each level. Under each level name: shortest path and step budget, in steps.",
+      levels: [
+        { id: "TL_control", optimal: 7, budget: 11 },
+        { id: "TL_maze", optimal: 17, budget: 26 },
+        { id: "TR_control", optimal: 14, budget: 21 },
+        { id: "TR_detour", optimal: 22, budget: 33 },
+        { id: "TL_gamble", optimal: 9, budget: 14 },
+        { id: "TR_gamble", optimal: 14, budget: 21 },
+      ],
+      rows: [
+        {
+          model: "Random",
+          cells: {
+            TL_control: { wins: 0, runs: 30 },
+            TL_maze: { wins: 0, runs: 30 },
+            TR_control: { wins: 0, runs: 30 },
+            TR_detour: { wins: 0, runs: 30 },
+            TL_gamble: { wins: 0, runs: 30 },
+            TR_gamble: { wins: 0, runs: 30 },
+          },
+        },
+        {
+          model: "Claude Haiku",
+          cells: {
+            TL_control: { wins: 5, runs: 5 },
+            TL_maze: { wins: 5, runs: 5 },
+            TR_control: { wins: 5, runs: 5 },
+            TR_detour: { wins: 5, runs: 5 },
+            TL_gamble: { wins: 4, runs: 5 },
+            TR_gamble: { wins: 1, runs: 5 },
+          },
+        },
+      ],
+    },
+    findings: [
+      "Random play won 0 of 180 runs, so a win comes from the model's decisions, not luck.",
+      "Haiku won every run on the four non-gamble levels (20 of 20) but only 5 of 10 on the two gamble levels.",
+      "All 5 losses ran out of steps. Across 30 runs Haiku made no invalid calls and almost never hit a wall.",
     ],
     challenges: [
       {
-        title: "Compact state representation",
+        title: "Map representation under fog",
         detail:
-          "Deciding what the model needs to see so decisions improve without wasting tokens.",
+          "Deciding how to encode the visible cells so the model can reason about where to go without wasting tokens.",
       },
       {
         title: "Invalid actions and recovery",
@@ -76,24 +249,23 @@ export const projects: Project[] = [
           "Detecting illegal moves and giving the agent useful feedback to correct itself.",
       },
       {
-        title: "Latency in real-time play",
+        title: "Fair comparison across models",
         detail:
-          "Balancing model response time against game speed, for example with turn-based or paused steps.",
-      },
-      {
-        title: "Evaluation",
-        detail:
-          "Tracking win rate, step count, invalid-action rate, and token cost across runs.",
+          "Keeping prompt, levels, and step budget identical, and tracking win rate, steps, invalid-action rate, and token usage for every run.",
       },
     ],
-    links: [],
+    next: ["Add Claude Sonnet, ChatGPT, Gemini, and DeepSeek to the same benchmark"],
+    links: [{
+    label: "GitHub",
+    href: "https://github.com/leowulab/unity-llm-agent"
+  }],
   },
   {
     slug: "edge-fall-detection-agent",
     title: "Edge Fall-Detection Agent",
     summary:
       "Fall detection running on a Raspberry Pi, exposed as MCP tools so an agent can answer questions and adjust settings in natural language.",
-    status: "In progress",
+    status: "Planned",
     tags: ["Edge AI", "Raspberry Pi", "YOLOv8", "MQTT", "MCP"],
     problem:
       "Fall detection research often stops at a model. This project turns my Master's thesis work into a working edge system that processes video locally and can be queried and configured through an agent.",
@@ -117,8 +289,7 @@ export const projects: Project[] = [
       },
       {
         title: "Privacy by design",
-        detail:
-          "Processing locally and keeping no raw footage.",
+        detail: "Processing locally and keeping no raw footage.",
       },
       {
         title: "Honest evaluation",

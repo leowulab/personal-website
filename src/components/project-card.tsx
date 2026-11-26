@@ -13,6 +13,18 @@ export function ProjectCard({ project }: { project: Project }) {
         <StatusBadge status={project.status} />
       </div>
       <p className="mt-2 flex-1 text-sm text-muted">{project.summary}</p>
+      {project.highlights && (
+        <dl className="mt-4 flex gap-6 border-t border-border pt-4">
+          {project.highlights.map((item) => (
+            <div key={item.label} className="flex flex-col-reverse">
+              <dt className="text-xs text-muted">{item.label}</dt>
+              <dd className="text-lg font-semibold tabular-nums">
+                {item.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
       <ul className="mt-4 flex flex-wrap gap-2">
         {project.tags.map((tag) => (
           <li

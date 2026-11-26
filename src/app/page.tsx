@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ProjectCard } from "@/components/project-card";
 import { projects } from "@/data/projects";
 
-const focusAreas = ["AI Engineering", "AIoT & Edge", "Computer Vision"];
+const focusAreas = ["AI Engineering", "AIoT & Edge", "Computer Vision", "Mobile App"];
 
 export default function Home() {
   return (
