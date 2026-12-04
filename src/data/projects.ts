@@ -39,6 +39,12 @@ export type Project = {
     description?: string;
     poster?: string;
   };
+    demoImage?: {
+    title?: string;
+    description?: string;
+    src: string;
+  };
+
   /** One-line hook shown under the page title (optional) */
   tagline?: string;
   summary: string;
