@@ -160,6 +160,11 @@ export const projects: Project[] = [
       "Watch the LLM agent navigate the Unity maze through tool calling.",
     poster: "/images/unity-maze-agent-thumbnail.png",
     },
+    demoImage: {
+      title: "Experimental Trajectory Plot",
+      description: "Five runs of Claude Haiku 5.5 on one level (green solid = win, red dashed = loss). Yellow dots are coins, green is the exit, blue is the start.",
+      src: "/images/exp1_models_paths_claude-haiku-5-5.png"
+    },
     // TODO: describe what the hint contains.
     setup: [
       "Six levels; every model plays the same levels with the same prompt and Skills",
@@ -196,6 +201,7 @@ export const projects: Project[] = [
         { model: "DeepSeek", role: "upcoming" },
       ],
     },
+
     levelResults: {
       caption:
         "Wins out of runs on each level. Under each level name: shortest path and step budget, in steps.",

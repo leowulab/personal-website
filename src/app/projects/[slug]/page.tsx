@@ -108,6 +108,26 @@ export default async function ProjectPage({ params }: Props) {
           </section>
         )}
 
+        {project.demoImage && (
+          <section className="mt-10">
+            <h3 className="mb-2 text-xl font-semibold">
+              {project.demoImage.title ?? "Agent Demo"}
+            </h3>
+
+            {project.demoImage.description && (
+              <p className="mb-4 text-sm text-gray-500">
+                {project.demoImage.description}
+              </p>
+            )}
+
+            <img
+              src={project.demoImage.src}
+              alt={project.demoImage.title ?? "Agent Demo"}
+              className="aspect-video w-full rounded-xl border border-gray-200 bg-gray-50 object-contain"
+            />
+          </section>
+        )}
+
         {project.findings && project.findings.length > 0 && (
           <section>
             <h2 className="text-xl font-semibold">Key findings</h2>
